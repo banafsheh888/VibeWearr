@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibeWear</title>
+<style>
+body {
+font-family: Tahoma, sans-serif;
+background: #f7f1e8;
+margin: 0;
+color: #4b3b2a;
+}
+header {
+background: #d8c3a5;
+padding: 20px;
+text-align: center;
+}
+.hero {
+padding: 40px 20px;
+text-align: center;
+}
+.card {
+background: white;
+margin: 15px;
+padding: 20px;
+border-radius: 16px;
+box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+gap: 15px;
+padding: 15px;
+}
+button {
+background: #8b6b4f;
+color: white;
+border: none;
+padding: 12px 20px;
+border-radius: 10px;
+cursor: pointer;
+}
+footer {
+text-align: center;
+padding: 20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VibeWear</h1>
+<p>استایلیست هوشمند شخصی شما</p>
+</header>
+
+<section class="hero">
+<h2>انتخاب لباس بدون استرس</h2>
+<p>عکس لباس خود را آپلود کنید و بهترین استایل را دریافت کنید.</p>
+<button>آپلود لباس</button>
+</section>
+
+<div class="grid">
+<div class="card">
+<h3>تحلیل استایل</h3>
+<p>بررسی رنگ و هماهنگی لباس‌ها.</p>
+</div>
+
+<div class="card">
+<h3>پیشنهاد هوشمند</h3>
+<p>ترکیب لباس، کفش و اکسسوری متناسب با موقعیت شما.</p>
+</div>
+
+<div class="card">
+<h3>خرید سریع</h3>
+<p>نمایش برند، قیمت و لینک خرید محصولات مشابه.</p>
+</div>
+
+<div class="card">
+<h3>کمد دیجیتال</h3>
+<p>ذخیره لباس‌ها و ساخت آرشیو شخصی استایل.</p>
+</div>
+</div>
+
+<footer>
+<p>طراحی اولیه پروژه VibeWear</p>
+</footer>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+(function () {
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (!tg) return;
+
+  tg.ready();
+  tg.expand();
+
+  window.VibeWearTelegram = {
+    webApp: tg,
+    getInitData: () => tg.initData || "",
+    getUserForDisplay: () => tg.initDataUnsafe?.user || null
+  };
+})();
+</script>
+
+</body>
+</html>
